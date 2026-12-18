@@ -46,7 +46,7 @@ export const PRIVACY_POLICY: readonly PolicyBlock[] = [
  ],
  [
   "p",
-  "Information receiving additional protection under applicable law. Under the EU GDPR, “special categories” include, for example, data concerning health, religious or philosophical beliefs, sex life or sexual orientation. A personality trait or relationship insight is not automatically special-category data; its classification depends on what it reveals."
+  "Information receiving additional protection under applicable law. Under the EU GDPR, “special categories” include, for example, data concerning health, sex life or sexual orientation. A personality trait or relationship insight is not automatically special-category data; its classification depends on what it reveals."
  ],
  [
   "h3",
@@ -126,7 +126,7 @@ export const PRIVACY_POLICY: readonly PolicyBlock[] = [
  ],
  [
   "p",
-  "We collect your name, email address, gender and date of birth. You may choose to provide your religious affiliation. Registration currently requires a date of birth indicating that you are at least 18 years old."
+  "We collect your name, email address, gender and date of birth. Registration currently requires a date of birth indicating that you are at least 18 years old."
  ],
  [
   "h3",
