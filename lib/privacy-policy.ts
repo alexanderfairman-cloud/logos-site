@@ -1,8 +1,6 @@
-// Logos's privacy policy, word for word from "Logos Privacy Policy Draft.docx"
-// (Chakra School LLC DBA Logos Insights, last updated Dec 7, 2026), the file in
-// Logos's Library in HQ. Generated, not hand-typed: do not reword it here. The one
-// line left out is the draft's "[CONFIRM CONTACT DETAILS AND APPOINTMENT STATUS]"
-// placeholder for a Data Protection Officer, which waits on Alex.
+// Logos's privacy policy, word for word from "Logos Privacy Policy (18 Dec 2026)"
+// in ~/Documents/Logos GDPR (Chakra School LLC DBA Logos Insights, last updated
+// Dec 18, 2026). Generated, not hand-typed: do not reword it here.
 export type PolicyBlock = readonly ['title' | 'subtitle' | 'updated' | 'h2' | 'h3' | 'p' | 'li', string];
 
 export const PRIVACY_POLICY: readonly PolicyBlock[] = [
@@ -16,7 +14,7 @@ export const PRIVACY_POLICY: readonly PolicyBlock[] = [
  ],
  [
   "updated",
-  "Last updated: Dec 7, 2026"
+  "Last updated: Dec 18, 2026"
  ],
  [
   "p",
@@ -88,7 +86,7 @@ export const PRIVACY_POLICY: readonly PolicyBlock[] = [
  ],
  [
   "p",
-  "Where Logos processes participant information on a coach's documented instructions, Logos acts as a data processor and remains responsible for its applicable legal obligations. The respective responsibilities of Logos and its coaches are further defined in the Coach Terms and any applicable Data Processing Agreement."
+  "Where Logos processes participant information on a coach's documented instructions, Logos acts as a data processor and remains responsible for its applicable legal obligations. The respective responsibilities of Logos and its coaches are further defined in the Logos Terms and Conditions, including the Data Processing Agreement in Annex 1."
  ],
  [
   "h3",
@@ -144,7 +142,7 @@ export const PRIVACY_POLICY: readonly PolicyBlock[] = [
  ],
  [
   "p",
-  "For participants who choose to take part in our astrology–psychology study, we collect their birth time and birthplace. Combined with their date of birth and relevant assessment scores, this information is used to calculate Vedic signs, Western astrology signs and Human Design results for research into potential relationships between astrology and psychology. For coach-sponsored assessments, derived astrological results are visible to the participant's coach. The original birth time and birthplace remain private from the coach."
+  "For participants who choose to take part in our astrology–psychology study, we collect their birth time and birthplace. Combined with their date of birth and relevant assessment scores, this information is used to calculate Vedic signs, Western astrology signs and Human Design results for research into potential relationships between astrology and psychology. For coach-sponsored assessments, derived astrological results are visible to the participant's coach when the participant chooses to take part."
  ],
  [
   "h3",
@@ -288,7 +286,11 @@ export const PRIVACY_POLICY: readonly PolicyBlock[] = [
  ],
  [
   "p",
-  "Logos assessment results are intended to support personal development, coaching, team communication and professional growth. They are not intended to serve as formal employment evaluations or as the basis for hiring, termination, promotion, compensation or other significant employment decisions. Coaches and managers are responsible for using this information in accordance with applicable laws and the Logos Terms & Conditions."
+  "Authorised coaches and managers may also generate Group Constellation Reports involving a minimum of three participants. These reports include individual personality insights and aggregated group information."
+ ],
+ [
+  "p",
+  "Logos assessment results are intended to support personal development, coaching, team communication and professional growth. They are not intended to serve as formal employment evaluations or as the basis for hiring, termination, promotion, compensation or other significant employment decisions. Coaches and managers are responsible for using this information in accordance with applicable laws and the Logos Terms and Conditions."
  ],
  [
   "h3",
@@ -296,11 +298,15 @@ export const PRIVACY_POLICY: readonly PolicyBlock[] = [
  ],
  [
   "p",
-  "When two people send or accept an invitation to a Chemistry Read, Logos generates a shared report using both participants' assessment results. The report includes comparative personality insights, relationship dynamics, and areas of potential compatibility or friction."
+  "When two people send and accept an invitation to a Chemistry Read, Logos generates a shared report using both participants' assessment results. The report includes comparative personality insights, relationship dynamics, and areas of potential compatibility or friction."
  ],
  [
   "p",
-  "Both participants can access the shared report, while each person's full individual assessment remains private from the other participant. If a coach or manager generates a Chemistry Read through their account, they can also access the resulting shared report. Otherwise, coaches and managers do not have access to that Chemistry Read."
+  "Both participants can access the shared report, while each person's full individual assessment remains private from the other participant."
+ ],
+ [
+  "p",
+  "Authorised coaches and managers can also generate Chemistry Reads involving two or more participants through their accounts. These reports are generated automatically and are accessible to the coach or manager who created them. Coaches and managers may download and share these reports independently, subject to their responsibilities under applicable privacy and data protection laws."
  ],
  [
   "h3",
@@ -328,7 +334,7 @@ export const PRIVACY_POLICY: readonly PolicyBlock[] = [
  ],
  [
   "p",
-  "Logos maintains a separate, fully anonymised dataset that contains assessment scores and derived Vedic astrology, Western astrology and Human Design results. Names, email addresses, open-ended written answers, account IDs and linking keys are removed. The dataset has been confirmed as fully anonymous and cannot be connected back to an identifiable participant."
+  "Logos maintains a separate, fully anonymised dataset that contains assessment scores and derived results. Names, email addresses, open-ended written answers, account IDs and linking keys are removed. The dataset has been confirmed as fully anonymous and cannot be connected back to an identifiable participant."
  ],
  [
   "h3",
@@ -488,7 +494,7 @@ export const PRIVACY_POLICY: readonly PolicyBlock[] = [
  ],
  [
   "p",
-  "Section 16 explains specific rights under the EU GDPR and applicable UK, Swiss, Canadian and U.S. laws. Those regional provisions apply wherever the relevant law governs the processing."
+  "Section 16 explains additional rights that may apply depending on where you live. Those regional provisions apply wherever the relevant law governs the processing."
  ],
  [
   "h2",
@@ -500,7 +506,7 @@ export const PRIVACY_POLICY: readonly PolicyBlock[] = [
  ],
  [
   "p",
-  "Account details, assessment answers, generated reports and stored conversational AI messages are held while the account remains active, subject to any separate retention requirements and the additional periods or criteria still to be documented below."
+  "Account details, assessment answers, generated reports and stored conversational AI messages are held while the account remains active, subject to any separate retention requirements described below."
  ],
  [
   "h3",
@@ -520,7 +526,7 @@ export const PRIVACY_POLICY: readonly PolicyBlock[] = [
  ],
  [
   "h3",
-  "12.4 Retention details to verify"
+  "12.4 Retention periods"
  ],
  [
   "p",
@@ -544,7 +550,7 @@ export const PRIVACY_POLICY: readonly PolicyBlock[] = [
  ],
  [
   "p",
-  "Where Logos processes participant personal information on behalf of a coach acting as a data controller, the respective responsibilities are governed by the applicable Coaches Agreement and Data Processing Agreement (DPA)."
+  "Where Logos processes participant personal information on behalf of a coach acting as a data controller, the respective responsibilities are governed by the Logos Terms and Conditions, including the Data Processing Agreement (DPA) in Annex 1."
  ],
  [
   "p",
