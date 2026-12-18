@@ -1,6 +1,10 @@
 'use client'
 
 import Link from 'next/link'
+import { useEffect, useState } from 'react'
+
+// Shown to EU visitors only: the EU right to withdraw from a purchase (Terms 11.4).
+const WITHDRAW = { label: 'Purchase withdrawal form', href: 'https://logosportal.com/withdraw' }
 
 const footerNav = [
   {
@@ -36,6 +40,14 @@ const footerNav = [
 ]
 
 export default function Footer() {
+  const [eu, setEu] = useState(false)
+  useEffect(() => {
+    fetch('/api/eu').then((r) => r.json()).then((b) => setEu(b?.eu === true)).catch(() => {})
+  }, [])
+  const nav = eu
+    ? footerNav.map((col) => (col.label === 'Company' ? { ...col, links: [...col.links.slice(0, 3), WITHDRAW, ...col.links.slice(3)] } : col))
+    : footerNav
+
   return (
     <footer
       style={{
@@ -81,7 +93,7 @@ export default function Footer() {
           </div>
 
           {/* Nav columns */}
-          {footerNav.map((col) => (
+          {nav.map((col) => (
             <div key={col.label}>
               <p
                 style={{
