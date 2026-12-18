@@ -30,7 +30,7 @@ export const TERMS: readonly PolicyBlock[] = [
   "Support and privacy contact: support@welcometologos.com"
  ],
  [
-  "subtitle",
+  "p",
   "These Terms and Conditions (“Terms”) govern use of the Logos website, Logos Portal, assessments, reports, AI features, and business services (together, the “Services”). Please read them before creating an account or placing an order. The offer or checkout page identifies the features, charges, and duration of each purchase. The Logos Privacy Policy explains our handling of personal information."
  ],
  [
