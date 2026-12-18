@@ -123,7 +123,7 @@ export const TERMS: readonly PolicyBlock[] = [
  ],
  [
   "p",
-  "4.3 Participant choices. The assessment has two open-ended fields relating to future goals and current challenges. Participants may provide “N/A” or “Prefer not to say” rather than substantive personal details. Religious affiliation is optional. Separate consent choices apply where described in our Privacy Policy."
+  "4.3 Participant choices. The assessment has two open-ended fields relating to future goals and current challenges. Participants may provide “N/A” or “Prefer not to say” rather than substantive personal details. Separate consent choices apply where described in our Privacy Policy."
  ],
  [
   "p",
@@ -879,7 +879,7 @@ export const TERMS: readonly PolicyBlock[] = [
  ],
  [
   "p",
-  "Individuals include invited Participants, authorised business users, and persons whose information is lawfully included in coaching transcripts. Relevant data may include identities, contact information, age/date of birth, account connections, assessment answers, scores and reports, authorised shared Chemistry Reads, coach-uploaded transcripts, and resulting Coach AI inputs and outputs. Open-ended responses and transcript material can contain personal or sensitive information; religious affiliation is optional. Derived research classifications may be coach-visible when separately permitted, while raw birth time and birthplace remain private from the coach."
+  "Individuals include invited Participants, authorised business users, and persons whose information is lawfully included in coaching transcripts. Relevant data may include identities, contact information, age/date of birth, account connections, assessment answers, scores and reports, authorised shared Chemistry Reads, coach-uploaded transcripts, and resulting Coach AI inputs and outputs. Open-ended responses and transcript material can contain personal or sensitive information. Derived research classifications may be coach-visible when separately permitted, while raw birth time and birthplace remain private from the coach."
  ],
  [
   "p",
