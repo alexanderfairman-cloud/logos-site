@@ -1,5 +1,5 @@
-// Logos's Terms and Conditions, version 2, word for word from "Logos Terms and
-// Conditions v2 (18 Dec 2026)" in ~/Documents/Logos GDPR, including Annexes 1 to 5.
+// Logos's Terms and Conditions, version 2.1, word for word from "Logos Terms and
+// Conditions v2.1 (22 Dec 2026)" in ~/Documents/Logos GDPR, including Annexes 1 to 5.
 // Generated, not hand-typed: do not reword it here. The Annex 2 provider table is
 // written as one list line per provider.
 import type { PolicyBlock } from './privacy-policy';
@@ -15,11 +15,11 @@ export const TERMS: readonly PolicyBlock[] = [
  ],
  [
   "updated",
-  "Version: 2 — 18 December 2026"
+  "Version: 2.1 — 22 December 2026"
  ],
  [
   "updated",
-  "Effective date: 18 December 2026"
+  "Effective date: 22 December 2026"
  ],
  [
   "subtitle",
@@ -916,6 +916,14 @@ export const TERMS: readonly PolicyBlock[] = [
  [
   "li",
   "Anthropic — Participant AI and Coach AI processing"
+ ],
+ [
+  "li",
+  "Google (Workspace) — Storage of assessment results and an archive of report PDFs; support email"
+ ],
+ [
+  "li",
+  "Upstash — Usage limits that prevent abuse; temporary storage for report debrief chats"
  ],
  [
   "h3",
