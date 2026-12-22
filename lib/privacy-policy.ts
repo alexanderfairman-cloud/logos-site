@@ -1,6 +1,6 @@
-// Logos's privacy policy, word for word from "Logos Privacy Policy (18 Dec 2026)"
+// Logos's privacy policy, word for word from "Logos Privacy Policy (22 Dec 2026)"
 // in ~/Documents/Logos GDPR (Chakra School LLC DBA Logos Insights, last updated
-// Dec 18, 2026). Generated, not hand-typed: do not reword it here.
+// Dec 22, 2026). Generated, not hand-typed: do not reword it here.
 export type PolicyBlock = readonly ['title' | 'subtitle' | 'updated' | 'h2' | 'h3' | 'p' | 'li', string];
 
 export const PRIVACY_POLICY: readonly PolicyBlock[] = [
@@ -14,7 +14,7 @@ export const PRIVACY_POLICY: readonly PolicyBlock[] = [
  ],
  [
   "updated",
-  "Last updated: Dec 18, 2026"
+  "Last updated: Dec 22, 2026"
  ],
  [
   "p",
@@ -407,6 +407,14 @@ export const PRIVACY_POLICY: readonly PolicyBlock[] = [
  [
   "li",
   "Anthropic — AI processing to provide optional conversational responses using messages and relevant assessment context."
+ ],
+ [
+  "li",
+  "Google — storage of assessment answers, scores and report PDFs, including name and email, and support email. Google may also act independently when you choose to sign in with Google."
+ ],
+ [
+  "li",
+  "Upstash — usage limits and temporary storage, including account IDs, IP addresses, and uploaded report details and debrief chats, which expire after 72 hours."
  ],
  [
   "p",
