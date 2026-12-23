@@ -1,6 +1,6 @@
-// Logos's privacy policy, word for word from "Logos Privacy Policy (22 Dec 2026)"
+// Logos's privacy policy, word for word from "Logos Privacy Policy (23 Dec 2026)"
 // in ~/Documents/Logos GDPR (Chakra School LLC DBA Logos Insights, last updated
-// Dec 22, 2026). Generated, not hand-typed: do not reword it here.
+// Dec 23, 2026). Generated, not hand-typed: do not reword it here.
 export type PolicyBlock = readonly ['title' | 'subtitle' | 'updated' | 'h2' | 'h3' | 'p' | 'li', string];
 
 export const PRIVACY_POLICY: readonly PolicyBlock[] = [
@@ -14,7 +14,7 @@ export const PRIVACY_POLICY: readonly PolicyBlock[] = [
  ],
  [
   "updated",
-  "Last updated: Dec 22, 2026"
+  "Last updated: Dec 23, 2026"
  ],
  [
   "p",
@@ -515,6 +515,10 @@ export const PRIVACY_POLICY: readonly PolicyBlock[] = [
  [
   "p",
   "Account details, assessment answers, generated reports and stored conversational AI messages are held while the account remains active, subject to any separate retention requirements described below."
+ ],
+ [
+  "p",
+  "We keep your profile, answers and results for as long as you have a Logos account. We delete them when you delete your account, or if you are a client and your account has had no activity for three years."
  ],
  [
   "h3",
