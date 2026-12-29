@@ -39,6 +39,8 @@ export default function CTAButton({
   }
 
   const isPrimary = variant === 'primary'
+  // Next's Link does nothing when the address already ends in the same #section, so a second press was dead.
+  const LinkTag = href.startsWith('#') ? 'a' : Link
 
   return (
     <motion.div
@@ -47,7 +49,7 @@ export default function CTAButton({
       transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
       style={{ display: 'inline-flex' }}
     >
-      <Link
+      <LinkTag
         id={id}
         href={href}
         onClick={onClick}
@@ -116,7 +118,7 @@ export default function CTAButton({
             />
           </svg>
         </motion.span>
-      </Link>
+      </LinkTag>
     </motion.div>
   )
 }

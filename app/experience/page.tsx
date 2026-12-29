@@ -147,17 +147,20 @@ export default function ExperiencePage() {
                   </p>
                 </div>
               </div>
-              <div className={styles.heroVisual}>
-                <div className={styles.phone}>
-                  <Image
-                    src="/experience/hero.webp"
-                    alt="A client's profile in the Logos app, with a one sentence portrait and their three core motivations"
-                    width={390}
-                    height={506}
-                    priority
-                    sizes="(max-width: 900px) 80vw, 380px"
-                  />
+              <div className={styles.heroFigure}>
+                <div className={styles.heroVisual}>
+                  <div className={styles.phone}>
+                    <Image
+                      src="/experience/hero.webp"
+                      alt="A client's profile in the Logos app, with a one sentence portrait and their three core motivations"
+                      width={390}
+                      height={506}
+                      priority
+                      sizes="(max-width: 900px) 80vw, 380px"
+                    />
+                  </div>
                 </div>
+                <p className={styles.caption}>A sample client&rsquo;s profile in the Logos app</p>
               </div>
             </div>
             <ul className={styles.credibility} aria-label="About the Logos assessment">
@@ -198,6 +201,7 @@ export default function ExperiencePage() {
                 sizes="(max-width: 900px) 90vw, 460px"
                 className={styles.screen}
               />
+              <p className={styles.caption}>A sample client&rsquo;s scores. Each one is out of 30.</p>
             </div>
           </div>
         </section>
@@ -267,7 +271,8 @@ export default function ExperiencePage() {
             <div className={styles.ownHead}>
               <h2 className="display-md">Questions your results will help you answer</h2>
               <p className="body-md">
-                The answers shown here are real screens from the Logos app. Casey is a sample client.
+                These are real screens from the Logos app, filled in with sample clients. Traits are
+                scored out of 30. The two cards about Casey are what a coach sees.
               </p>
             </div>
             <div className={styles.discoveries}>

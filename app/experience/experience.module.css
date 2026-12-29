@@ -100,14 +100,17 @@
   max-width: 600px;
 }
 
+.heroFigure {
+  max-width: 480px;
+  justify-self: end;
+  width: 100%;
+}
+
 .heroVisual {
   background: linear-gradient(160deg, var(--blue), var(--ink) 70%);
   border-radius: var(--radius-xl);
   overflow: hidden;
   box-shadow: 0 20px 60px rgb(5 11 30 / 0.18);
-  max-width: 480px;
-  justify-self: end;
-  width: 100%;
   padding: 2.5rem 2.5rem 0;
 }
 
@@ -494,7 +497,7 @@
   .heroGrid {
     padding-top: 1.5rem;
   }
-  .heroVisual,
+  .heroFigure,
   .splitVisual {
     justify-self: center;
   }
@@ -514,8 +517,10 @@
   .section {
     padding-block: var(--space-xl);
   }
-  .heroVisual {
+  .heroFigure {
     max-width: none;
+  }
+  .heroVisual {
     padding: 1.5rem 1.5rem 0;
   }
   .topics,
@@ -540,4 +545,12 @@
   .credDivider {
     display: none;
   }
+}
+
+/* Says whose screen a picture shows. */
+.page .caption {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-body);
 }
