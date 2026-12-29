@@ -315,8 +315,8 @@ export default function ExperiencePage() {
               ) : (
                 <>
                   <p className="body-md">
-                    Write to us and tell us what you would love to explore. We will reply with a time
-                    to meet and your free assessment.
+                    Tell us what you would love to explore and a few times that suit you. We will reply
+                    with a time to meet and a link to your free assessment.
                   </p>
                   <div className={styles.emailCta}>
                     <CTAButton href={RESERVE_BY_EMAIL} size="lg" id="experience-email-cta">
