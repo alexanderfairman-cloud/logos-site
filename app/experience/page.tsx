@@ -9,7 +9,7 @@ import styles from './experience.module.css'
 export const metadata: Metadata = {
   title: 'The Logos Experience',
   description:
-    'A $500 gift for coaches and clients: the full Logos personality assessment and a one hour conversation about your results with the founders.',
+    'A $500 gift for coaches and clients: the full Logos personality assessment and a one hour video call about your results with the founders.',
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   alternates: { canonical: null },
 }
@@ -57,8 +57,8 @@ const steps = [
     n: '01',
     title: 'Reserve your hour',
     body: P.bookingEmbedUrl
-      ? 'Choose a time to meet with both founders.'
-      : 'Email us and we will find a time to meet that suits you.',
+      ? 'Choose a time for a video call with both founders.'
+      : 'Email us and we will find a time that suits you for the video call.',
   },
   {
     n: '02',
@@ -68,7 +68,7 @@ const steps = [
   {
     n: '03',
     title: 'Explore your results with us',
-    body: 'We spend one hour on your profile and what it means for your life, your work and your relationships. We record the conversation.',
+    body: 'We spend one hour on a video call about your profile and what it means for your life, your work and your relationships. We record the conversation.',
   },
 ]
 
@@ -126,8 +126,8 @@ export default function ExperiencePage() {
                   natural gifts lie and which patterns from your past still shape your life today.
                 </p>
                 <p className="body-lg">
-                  Take it as our guest. Then join the two of us for an hour to talk through what your
-                  results mean for you. Together, the assessment and the hour are a $500 gift.
+                  Take it as our guest. Then join the two of us on a one hour video call to talk through
+                  what your results mean for you. Together, the assessment and the call are a $500 gift.
                 </p>
                 <div className={styles.ctaBlock}>
                   <CTAButton href="#book" size="lg" id="experience-hero-cta">
@@ -316,7 +316,7 @@ export default function ExperiencePage() {
                 <>
                   <p className="body-md">
                     Tell us what you would love to explore and a few times that suit you. We will reply
-                    with a time to meet and a link to your free assessment.
+                    with a time for the video call and a link to your free assessment.
                   </p>
                   <div className={styles.emailCta}>
                     <CTAButton href={RESERVE_BY_EMAIL} size="lg" id="experience-email-cta">

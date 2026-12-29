@@ -20,8 +20,8 @@ export default function ExperienceConfirmedPage() {
           <div className={styles.confirmedBody}>
             <h1 className="display-md">Your hour with the founders of Logos is booked</h1>
             <p className="body-lg">
-              Your next step is the Logos assessment. Finish it before we meet, so we can study your
-              results and prepare for our conversation.
+              We will meet you on a video call. Your next step is the Logos assessment. Finish it before
+              the call, so we can study your results and prepare.
             </p>
             <p className="body-md">
               It takes about 45 minutes. Choose a quiet place where you will not be interrupted.
