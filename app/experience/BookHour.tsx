@@ -98,7 +98,8 @@ export default function BookHour({ heading, children, assessmentUrl }: { heading
   const cells = shown ? Array.from({ length: new Date(Date.UTC(+shown.slice(0, 4), +shown.slice(5), 0)).getUTCDate() }, (_, i) => `${shown}-${String(i + 1).padStart(2, '0')}`) : []
   const lead = shown ? (utc(`${shown}-01`).getUTCDay() + 6) % 7 : 0
   const turn = (n: number) => { setMonth(new Date(Date.UTC(+shown.slice(0, 4), +shown.slice(5) - 1 + n, 1)).toISOString().slice(0, 7)); setDay(null); setStart(null) }
-  const on = day && byDay.has(day) ? day : null
+  // The first open day of the month shows its times at once, so the calendar never shifts when a day is pressed.
+  const on = day && byDay.has(day) ? day : keys.find((k) => k.slice(0, 7) === shown) ?? null
   const zoom = call?.joinUrl ? /zoom\.us/.test(call.joinUrl) : facts.video === 'zoom'
   const kind = zoom ? 'Zoom video call' : facts.video || call?.joinUrl ? 'Google Meet video call' : 'Video call'
 
@@ -124,7 +125,7 @@ export default function BookHour({ heading, children, assessmentUrl }: { heading
   const move = async () => {
     setBusy(true); setSaid(null)
     const r = await ask({ do: 'move', token, start })
-    if (r.call) { setCall(r.call); setSaid({ good: true, text: 'Your call is moved and a new invitation is on its way.' }); step('booked') }
+    if (r.call) { setCall(r.call); setSaid({ good: true, text: 'Your call is moved to the new time.' }); step('booked') }
     else if (/just booked/.test(r.error ?? '')) await stale(r.error!)
     else setSaid({ text: r.error ?? 'Please try again.' })
     setBusy(false)
@@ -166,7 +167,7 @@ export default function BookHour({ heading, children, assessmentUrl }: { heading
   return (
     <>
     {state !== 'booked' && title}
-    <div ref={box} tabIndex={-1} className={`${styles.box} ${state === 'booked' ? styles.narrow : on && state === 'choose' ? styles.three : styles.pair}`}>
+    <div ref={box} tabIndex={-1} className={`${styles.box} ${state === 'booked' ? styles.narrow : state === 'choose' ? styles.three : styles.pair}`}>
       {state === 'booked' ? note : note && <div className={styles.wide}>{note}</div>}
       {state === 'choose' && (
         <>
@@ -198,7 +199,7 @@ export default function BookHour({ heading, children, assessmentUrl }: { heading
           {side}
           <div className={styles.form}>
             <button type="button" className={styles.back} onClick={() => step('choose')}><Arrow back />Change time</button>
-            <h4>{call ? 'Move your call to this time' : `Tell us where to send your ${zoom ? 'Zoom' : 'video call'} link`}</h4>
+            <h4>{call ? 'Is this the right new time for your call?' : `Tell us where to send your ${zoom ? 'Zoom' : 'video call'} link`}</h4>
           {call ? <button type="button" className={styles.main} disabled={busy} onClick={() => void move()}>{busy ? 'Moving your call…' : 'Move My Call'}</button> : (
             <form onSubmit={(e) => void book(e)}>
               <label>Your name<input required maxLength={120} autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
@@ -226,7 +227,7 @@ export default function BookHour({ heading, children, assessmentUrl }: { heading
             {assessmentUrl && <a className={styles.main} href={assessmentUrl}>Take the Assessment</a>}
           </div>
           {sure
-            ? <div className={styles.row}><button type="button" className={styles.soft} onClick={() => setSure(false)}>Keep My Call</button><button type="button" className={styles.stop} disabled={busy} onClick={() => void cancel()}>{busy ? 'Cancelling…' : 'Yes Cancel It'}</button></div>
+            ? <div className={styles.row}><button type="button" className={styles.soft} onClick={() => setSure(false)}>Keep My Call</button><button type="button" className={styles.stop} disabled={busy} onClick={() => void cancel()}>{busy ? 'Cancelling…' : 'Cancel My Call'}</button></div>
             : <div className={styles.row}><button type="button" className={styles.soft} disabled={busy} onClick={() => void change()}>{busy ? 'Finding hours…' : 'Change Time'}</button><button type="button" className={styles.soft} onClick={() => setSure(true)}>Cancel Call</button></div>}
         </div>
       )}
