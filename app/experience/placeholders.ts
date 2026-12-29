@@ -2,9 +2,6 @@
 // Each value is null until it is decided. While null, the page leaves that part out,
 // or offers email in its place, so a visitor never sees an unfinished box.
 export const EXPERIENCE_PLACEHOLDERS = {
-  // Calendly or Cal.com embed URL for the founders' booking calendar.
-  // It must redirect to /experience/confirmed after a successful booking.
-  bookingEmbedUrl: null as string | null,
   // Complimentary assessment access or registration link, used by the confirmation page.
   assessmentUrl: null as string | null,
   // Photograph of both founders, path under /public.
