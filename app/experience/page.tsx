@@ -2,47 +2,51 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import CTAButton from '@/components/CTAButton'
-import { ExperienceFooter, ExperienceLogo, Placeholder } from './ExperienceParts'
+import { ExperienceFooter, ExperienceLogo } from './ExperienceParts'
 import { EXPERIENCE_PLACEHOLDERS as P } from './placeholders'
 import styles from './experience.module.css'
 
 export const metadata: Metadata = {
   title: 'The Logos Experience',
   description:
-    'A personal invitation from the founders of Logos: a complimentary personality assessment and a recorded founder-led debrief.',
+    'A $500 gift for coaches and clients: the full Logos personality assessment and a one hour conversation about your results with the founders.',
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   alternates: { canonical: null },
 }
 
+// Until the founders' booking calendar exists, people reserve by email (placeholders.ts, bookingEmbedUrl).
+const RESERVE_BY_EMAIL =
+  'mailto:support@welcometologos.com?subject=I%20accept%20your%20Logos%20Experience%20invitation&body=Hi%20Alex%20and%20Jara%2C%0A%0AI%20would%20love%20to%20take%20the%20assessment%20and%20spend%20an%20hour%20with%20you.%0A%0AMy%20name%3A%0AI%20am%20a%20coach%20or%20a%20client%3A%0ATimes%20that%20suit%20me%3A%0AWhat%20I%20would%20love%20to%20explore%3A%0A'
+
 const discoveries = [
   {
-    q: 'What is your unique zone of genius?',
-    a: 'Discover the specific combination of traits that allows you to create value in ways that come particularly naturally to you.',
+    q: 'What are you naturally gifted at?',
+    a: 'See the combination of traits behind the work that comes easily to you and is hard for others.',
     img: '/images/radar_chart.png',
     alt: 'A Logos trait profile drawn as a radar chart',
   },
   {
     q: 'What truly drives you?',
-    a: 'Explore the deeper motivations behind your ambitions and what brings you a genuine sense of fulfillment.',
+    a: 'See the motivations behind your ambitions and what leaves you feeling fulfilled.',
     img: '/images/core_compass.png',
     alt: 'The Logos core compass, the illustration for your core motivations',
   },
   {
     q: 'How has your past shaped your present?',
-    a: 'Gain insight into how your formative experiences may continue to influence your decisions, relationships and responses to life.',
+    a: 'See how early experiences may still influence your decisions and your relationships.',
     img: '/images/ego_mask.png',
     alt: 'The Logos mask illustration for patterns formed early in life',
   },
   {
     q: 'How do others experience you?',
-    a: 'Explore what your personality suggests about the way you communicate, lead and connect with those around you.',
+    a: 'See what your personality suggests about the way you communicate, lead and connect.',
     img: '/70_points_face.png',
     alt: 'A face drawn from more than seventy connected points, one for each trait Logos measures',
     dark: true,
   },
   {
-    q: 'Where does your greatest opportunity for growth lie?',
-    a: 'Discover which aspects of your personality could be worth developing to support the next chapter of your life.',
+    q: 'Where do you have the most room to grow?',
+    a: 'See which parts of your personality are worth developing for the next chapter of your life.',
     img: '/images/hiker_summit_2d.png',
     alt: 'A climber standing on a mountain summit',
   },
@@ -51,18 +55,20 @@ const discoveries = [
 const steps = [
   {
     n: '01',
-    title: 'Reserve your session',
-    body: 'Choose a time for your personal debrief with the founders.',
+    title: 'Reserve your hour',
+    body: P.bookingEmbedUrl
+      ? 'Choose a time to meet with both founders.'
+      : 'Email us and we will find a time to meet that suits you.',
   },
   {
     n: '02',
-    title: 'Discover your Logos',
-    body: 'Receive complimentary access to the assessment. Set aside approximately 45 minutes to complete it before our conversation.',
+    title: 'Take the assessment',
+    body: 'We send you free access. Set aside about 45 minutes and finish it before we meet.',
   },
   {
     n: '03',
-    title: 'Explore your results',
-    body: 'Join us for a recorded conversation where we bring your personality profile to life and explore what it means in the context of your own experiences, ambitions and relationships.',
+    title: 'Explore your results with us',
+    body: 'We spend one hour on your profile and what it means for your life, your work and your relationships. We record the conversation.',
   },
 ]
 
@@ -113,23 +119,22 @@ export default function ExperiencePage() {
             <ExperienceLogo />
             <div className={styles.heroGrid}>
               <div className={styles.heroCopy}>
-                <p className="eyebrow">A personal invitation from the founders of Logos</p>
-                <h1 className="display-lg">How deeply do you really know yourself?</h1>
+                <p className="eyebrow">A personal invitation for coaches and the people they coach</p>
+                <h1 className="display-lg">A free Logos assessment and one hour with its founders</h1>
                 <p className="body-lg">
-                  Imagine having a detailed map of your personality that reveals what drives you,
-                  where your unique genius lies and how the patterns you&apos;ve developed throughout
-                  your life continue to shape your experiences today.
+                  Logos is an in-depth personality assessment. It shows what drives you, where your
+                  natural gifts lie and which patterns from your past still shape your life today.
                 </p>
                 <p className="body-lg">
-                  We&apos;d love to invite you to discover your Logos and explore what it reveals
-                  about you in a personal conversation with us, the founders.
+                  Take it as our guest. Then join the two of us for an hour to talk through what your
+                  results mean for you. Together, the assessment and the hour are a $500 gift.
                 </p>
                 <div className={styles.ctaBlock}>
                   <CTAButton href="#book" size="lg" id="experience-hero-cta">
-                    Accept Your Invitation
+                    Reserve My Hour
                   </CTAButton>
                   <p className="body-sm">
-                    Complimentary personality assessment &amp; recorded founder-led debrief.
+                    We record the hour. We ask your permission before anything is released publicly.
                   </p>
                 </div>
               </div>
@@ -150,7 +155,7 @@ export default function ExperiencePage() {
               </li>
               <li aria-hidden="true" className={styles.credDivider} />
               <li>
-                <strong>40+</strong> scientific studies informing the model
+                <strong>40+</strong> scientific studies behind the assessment
               </li>
             </ul>
           </div>
@@ -160,20 +165,17 @@ export default function ExperiencePage() {
         <section className={`${styles.section} ${styles.surface}`}>
           <div className={`container ${styles.split}`}>
             <div className={styles.splitCopy}>
-              <p className="eyebrow">The architecture of human personality</p>
+              <p className="eyebrow">What the Logos assessment shows you</p>
               <h2 className="display-md">
-                Your personality is an extraordinary combination of interconnected traits,
-                motivations and experiences.
+                Your traits and your motivations work together and Logos shows you how
               </h2>
               <p className="body-md">
-                Logos is an in-depth personality assessment that integrates multiple psychological
-                frameworks to explore how these dimensions interact and shape your individual
-                experience of life.
+                Logos combines several established ways of understanding personality into one profile of
+                you.
               </p>
               <p className="body-md">
-                From your earliest patterning to your unique zone of genius, Logos brings these
-                insights together to help you better understand yourself and navigate your life
-                with greater clarity.
+                Your report runs from the patterns you formed early in life to the work you are
+                naturally best at. It gives you clear language for who you are and what to do next.
               </p>
             </div>
             <div className={styles.splitVisual}>
@@ -206,60 +208,57 @@ export default function ExperiencePage() {
         {/* SECTION 3: A personal invitation */}
         <section className={styles.section}>
           <div className="container">
-            <article className={styles.letter}>
-              <div className={styles.letterMedia}>
-                {P.foundersVideoUrl ? (
-                  <div className={styles.videoFrame}>
-                    <iframe
-                      src={P.foundersVideoUrl}
-                      title="A welcome from the founders of Logos"
-                      allow="autoplay; fullscreen; picture-in-picture"
-                      allowFullScreen
+            <article className={`${styles.letter} ${P.foundersVideoUrl || P.foundersPhoto ? '' : styles.letterAlone}`}>
+              {(P.foundersVideoUrl || P.foundersPhoto) && (
+                <div className={styles.letterMedia}>
+                  {P.foundersVideoUrl ? (
+                    <div className={styles.videoFrame}>
+                      <iframe
+                        src={P.foundersVideoUrl}
+                        title="A welcome from the founders of Logos"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  ) : P.foundersPhoto ? (
+                    <Image
+                      src={P.foundersPhoto}
+                      alt="The founders of Logos"
+                      width={800}
+                      height={600}
+                      className={styles.foundersPhoto}
                     />
-                  </div>
-                ) : P.foundersPhoto ? (
-                  <Image
-                    src={P.foundersPhoto}
-                    alt="The founders of Logos"
-                    width={800}
-                    height={600}
-                    className={styles.foundersPhoto}
-                  />
-                ) : (
-                  <Placeholder label="Photograph of both founders, or their short welcome video" />
-                )}
-              </div>
+                  ) : null}
+                </div>
+              )}
               <div className={styles.letterBody}>
                 <p className="eyebrow">A note from the founders</p>
-                <h2 className="display-md">We want to bring the experience of self-discovery to life.</h2>
+                <h2 className="display-md">We are giving away this hour because conversations like these help other people</h2>
                 <p className="body-md">
-                  One of our favorite parts of building Logos has been sitting across from someone as
-                  they begin to connect the dots between their personality and their lived
-                  experiences.
+                  Our favorite part of building Logos is sitting with someone as they connect their
+                  results to their own life. Often they find words for something they have felt for
+                  years.
                 </p>
                 <p className="body-md">
-                  There&apos;s something remarkable about witnessing someone discover a new dimension
-                  of themselves or finally find the language for something they&apos;ve experienced
-                  their entire life.
-                </p>
-                <p className="body-md">We want to bring more of these conversations into the world.</p>
-                <p className="body-md">
-                  That&apos;s why we&apos;re personally inviting you to take the Logos assessment and
-                  sit down with us to explore your results. We&apos;ll record our conversation with the
-                  intention of sharing selected moments through our public content, inspiring others to
-                  become curious about their own human potential.
+                  We want more people to hear moments like that. So we are recording these
+                  conversations and building a library of them. Think of it as a podcast about
+                  personal transformation, made with coaches and clients.
                 </p>
                 <p className="body-md">
-                  As part of this invitation, we&apos;d love to gift you the complete Logos assessment
-                  and our time to explore it with you.
+                  Here is the exchange. You receive the full Logos assessment and one hour with both
+                  of us, a $500 gift. In return, you let us record the conversation.
                 </p>
-                <p className="body-md">We&apos;re looking forward to discovering your Logos.</p>
-                <p className={styles.signoff}>The Founders of Logos</p>
-                {P.founderNames ? (
-                  <p className="body-sm">{P.founderNames}</p>
-                ) : (
-                  <Placeholder label="Founder names and signatures" />
-                )}
+                <p className="body-md">
+                  We will ask for your permission before anything
+                  is released publicly, and without it the recording stays private.
+                </p>
+                <p className="body-md">
+                  If you are a coach, you will also see how Logos works on your own profile before
+                  you use it with a client.
+                </p>
+                <p className="body-md">We look forward to meeting you.</p>
+                <p className={styles.signoff}>{P.founderNames}</p>
+                <p className="body-sm">Founders of Logos</p>
               </div>
             </article>
           </div>
@@ -268,7 +267,7 @@ export default function ExperiencePage() {
         {/* SECTION 4: The discovery */}
         <section className={`${styles.section} ${styles.surface}`}>
           <div className="container">
-            <h2 className={`display-md ${styles.centerHead}`}>What might your Logos reveal about you?</h2>
+            <h2 className={`display-md ${styles.centerHead}`}>Questions your results will help you answer</h2>
             <div className={styles.discoveryGrid}>
               {discoveries.map((d, i) => (
                 <div key={d.q} className={`${styles.discoveryCard} ${styles[`dc${i + 1}`]}`}>
@@ -284,7 +283,7 @@ export default function ExperiencePage() {
             </div>
             <div className={styles.centerCta}>
               <CTAButton href="#book" size="lg" id="experience-discovery-cta">
-                Discover My Logos
+                Reserve My Hour
               </CTAButton>
             </div>
           </div>
@@ -293,54 +292,42 @@ export default function ExperiencePage() {
         {/* SECTION 5: The experience and registration */}
         <section id="book" className={`${styles.section} ${styles.book}`}>
           <div className="container">
-            <h2 className={`display-md ${styles.centerHead}`}>Your journey of discovery starts here.</h2>
+            <h2 className={`display-md ${styles.centerHead}`}>How to get your free assessment and your hour with us</h2>
             <ol className={styles.steps}>
               {steps.map((s) => (
                 <li key={s.n} className={styles.step}>
                   <span className={styles.stepNum}>{s.n}</span>
                   <h3 className="headline">{s.title}</h3>
                   <p className="body-md">{s.body}</p>
-                  {s.n === '03' &&
-                    (P.debriefDuration ? (
-                      <p className="body-sm">Debrief length: {P.debriefDuration}</p>
-                    ) : (
-                      <Placeholder label="Debrief length, once confirmed" />
-                    ))}
                 </li>
               ))}
             </ol>
             <p className={`body-md ${styles.stepsNote}`}>
-              Your personalized results are yours to explore and revisit.
+              Your full results are yours to keep.
             </p>
 
             <div className={styles.calendarWrap}>
-              <h3 className="display-md">Accept Your Invitation</h3>
+              <h3 className="display-md">Reserve your hour with the founders</h3>
               {P.bookingEmbedUrl ? (
                 <div className={styles.calendarFrame}>
-                  <iframe src={P.bookingEmbedUrl} title="Book your debrief with the founders of Logos" />
+                  <iframe src={P.bookingEmbedUrl} title="Book your hour with the founders of Logos" />
                 </div>
               ) : (
-                <Placeholder label="Booking calendar (Calendly or Cal.com embed goes here)">
-                  <p className="body-sm">The booking form asks for:</p>
-                  <ul className={styles.placeholderList}>
-                    <li>First name</li>
-                    <li>Last name</li>
-                    <li>Email address</li>
-                    <li>
-                      Optional: &quot;Is there a particular question, challenge or area of your life
-                      you&apos;d love to explore during our conversation?&quot;
-                    </li>
-                  </ul>
-                  <p className="body-sm">
-                    After booking, it sends people to{' '}
-                    <Link href="/experience/confirmed">/experience/confirmed</Link>.
+                <>
+                  <p className="body-md">
+                    Tell us what you would love to explore and a few times that suit you. We will reply
+                    with a time to meet and a link to your free assessment.
                   </p>
-                </Placeholder>
+                  <div className={styles.emailCta}>
+                    <CTAButton href={RESERVE_BY_EMAIL} size="lg" id="experience-email-cta">
+                      Email Us to Reserve
+                    </CTAButton>
+                  </div>
+                </>
               )}
               <p className="body-sm">
-                As part of this experience, our conversation will be recorded for potential use in
-                Logos&apos; public content. Recording and publication permissions will be discussed
-                with you beforehand. <Link href="/logos-privacy">Privacy Policy</Link>
+                We record the hour and publish it only with your permission.{' '}
+                <Link href="/logos-privacy">Privacy Policy</Link>
               </p>
             </div>
           </div>
@@ -350,15 +337,11 @@ export default function ExperiencePage() {
         <section className={styles.section}>
           <div className="container">
             <div className={styles.ownHead}>
-              <p className="eyebrow">Make the experience your own</p>
-              <h2 className="display-md">What&apos;s happening in your life right now?</h2>
+              <p className="eyebrow">What to bring to your hour</p>
+              <h2 className="display-md">Bring a question from your life and we will explore it through your results</h2>
               <p className="body-md">
-                One of the most powerful applications of Logos is exploring your results in the
-                context of your own life.
-              </p>
-              <p className="body-md">
-                During our conversation, you&apos;re welcome to bring a particular challenge, question
-                or area of your life you&apos;d love to gain greater clarity around.
+                The hour is most useful when it is about something real. These are the kinds of
+                questions people bring.
               </p>
             </div>
             <ul className={styles.topics}>
@@ -373,12 +356,11 @@ export default function ExperiencePage() {
               ))}
             </ul>
             <p className={`body-md ${styles.closing}`}>
-              You can also come with a genuine curiosity about yourself and see where the
-              conversation takes us.
+              You can also come with no question at all. Being curious about yourself is enough.
             </p>
             <div className={styles.centerCta}>
               <CTAButton href="#book" size="lg" id="experience-reserve-cta">
-                Reserve My Session
+                Reserve My Hour
               </CTAButton>
             </div>
           </div>

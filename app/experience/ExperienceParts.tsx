@@ -2,16 +2,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import styles from './experience.module.css'
 
-export function Placeholder({ label, children }: { label: string; children?: React.ReactNode }) {
-  return (
-    <div className={styles.placeholder} data-placeholder={label}>
-      <p className={styles.placeholderTag}>Placeholder</p>
-      <p className={styles.placeholderLabel}>{label}</p>
-      {children}
-    </div>
-  )
-}
-
 export function ExperienceLogo() {
   return (
     <div className={styles.logoBar}>
