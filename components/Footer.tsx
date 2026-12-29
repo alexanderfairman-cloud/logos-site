@@ -29,7 +29,7 @@ const footerNav = [
     links: [
       { label: 'Begin Your Logos', href: '/logos-checkout' },
       { label: 'Privacy Policy', href: '/logos-privacy' },
-      { label: 'Terms of Service', href: '/logos-terms' },
+      { label: 'Terms and Conditions', href: '/logos-terms' },
       { label: 'support@welcometologos.com', href: 'mailto:support@welcometologos.com' },
     ],
   },
