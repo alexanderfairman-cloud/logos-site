@@ -30,6 +30,10 @@
   background: var(--bg-ground);
 }
 
+.page p {
+  text-wrap: pretty;
+}
+
 /* CTAButton and the shell/core frames hard-code the old blues in their shadows */
 .page :global(.cta-button-inner) {
   box-shadow: 0 2px 12px rgb(29 95 184 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.2) !important;
@@ -97,18 +101,39 @@
 }
 
 .heroVisual {
-  background: var(--ink);
+  background: linear-gradient(160deg, var(--blue), var(--ink) 70%);
   border-radius: var(--radius-xl);
   overflow: hidden;
   box-shadow: 0 20px 60px rgb(5 11 30 / 0.18);
   max-width: 480px;
   justify-self: end;
   width: 100%;
+  padding: 2.5rem 2.5rem 0;
 }
 
-.heroVisual img {
+/* The client's phone rises from the bottom edge of the panel */
+.phone {
+  background: #F5F9FE;
+  border: 8px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 2.5rem 2.5rem 0 0;
+  overflow: hidden;
+  padding-top: 0.75rem;
+}
+
+.phone img {
+  display: block;
   width: 100%;
   height: auto;
+}
+
+/* A card photographed in the Logos app */
+.screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgb(5 11 30 / 0.08), 0 12px 32px rgb(5 11 30 / 0.12);
 }
 
 .credibility {
@@ -155,29 +180,9 @@
 }
 
 .splitVisual {
-  position: relative;
-  max-width: 460px;
-  justify-self: center;
+  max-width: 480px;
+  justify-self: end;
   width: 100%;
-  padding-bottom: 3rem;
-}
-
-.productShot img {
-  width: 100%;
-  height: auto;
-}
-
-.productInset {
-  position: absolute;
-  right: -1.5rem;
-  bottom: 0;
-  width: 200px;
-  box-shadow: 0 16px 40px rgb(5 11 30 / 0.16);
-}
-
-.productInset img {
-  width: 100%;
-  height: auto;
 }
 
 /* --- Section 3: founders' letter --- */
@@ -247,65 +252,20 @@
   margin-top: 0.75rem;
 }
 
-/* --- Section 4: asymmetric discovery grid, last card full width --- */
-.discoveryGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+/* --- Section 4: one row per question, words left and app screen right --- */
+.discoveries {
+  display: flex;
+  flex-direction: column;
   gap: 1.25rem;
 }
 
-.discoveryCard {
-  display: flex;
-  flex-direction: column;
+.discovery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   background: var(--bg-ground);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-xl);
   overflow: hidden;
-}
-
-.dc1,
-.dc4 {
-  grid-column: span 2;
-  flex-direction: row;
-}
-
-.dc5 {
-  grid-column: 1 / -1;
-  flex-direction: row;
-}
-
-.discoveryImg {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  background: var(--bg-surface);
-  flex-shrink: 0;
-}
-
-.dc1 .discoveryImg,
-.dc4 .discoveryImg {
-  width: 42%;
-  aspect-ratio: auto;
-  min-height: 260px;
-}
-
-.dc5 .discoveryImg {
-  width: 50%;
-  aspect-ratio: auto;
-  min-height: 300px;
-}
-
-.discoveryImg img {
-  object-fit: contain;
-  padding: 1rem;
-}
-
-.dc5 .discoveryImg img {
-  object-fit: cover;
-  padding: 0;
-}
-
-.dark {
-  background: var(--ink);
 }
 
 .discoveryText {
@@ -313,7 +273,24 @@
   flex-direction: column;
   justify-content: center;
   gap: 0.75rem;
-  padding: 2rem;
+  padding: 2.5rem 3rem;
+}
+
+.ownHead h2,
+.discoveryText h3 {
+  text-wrap: balance;
+}
+
+.discoveryImg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pale-blue);
+  padding: 2.5rem;
+}
+
+.discoveryImg img {
+  max-width: 420px;
 }
 
 /* --- Section 5: steps and booking --- */
@@ -502,13 +479,6 @@
 
 /* --- Tablet --- */
 @media (max-width: 1024px) {
-  .discoveryGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .dc1,
-  .dc4 {
-    grid-column: 1 / -1;
-  }
   .topics {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -524,9 +494,9 @@
   .heroGrid {
     padding-top: 1.5rem;
   }
-  .heroVisual {
+  .heroVisual,
+  .splitVisual {
     justify-self: center;
-    max-width: 360px;
   }
   .letter {
     padding: 2rem;
@@ -545,30 +515,18 @@
     padding-block: var(--space-xl);
   }
   .heroVisual {
-    max-width: 260px;
+    max-width: none;
+    padding: 1.5rem 1.5rem 0;
   }
-  .productInset {
-    right: 0;
-    width: 150px;
-  }
-  .discoveryGrid,
-  .topics {
+  .topics,
+  .discovery {
     grid-template-columns: 1fr;
-  }
-  .dc1,
-  .dc4,
-  .dc5 {
-    flex-direction: column;
-  }
-  .dc1 .discoveryImg,
-  .dc4 .discoveryImg,
-  .dc5 .discoveryImg {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    min-height: 0;
   }
   .discoveryText {
     padding: 1.5rem;
+  }
+  .discoveryImg {
+    padding: 1.25rem;
   }
   .letter {
     padding: 1.5rem;
@@ -576,6 +534,8 @@
   .credibility {
     flex-direction: column;
     gap: 0.5rem;
+    padding-inline: 0;
+    text-align: center;
   }
   .credDivider {
     display: none;
