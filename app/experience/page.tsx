@@ -335,7 +335,7 @@ export default function ExperiencePage() {
                 </p>
               </BookHour>
               <p className="body-sm">
-                We record the hour and publish it only with your permission.{' '}
+                We record the call. We publish the recording only with your permission.{' '}
                 <Link href="/logos-privacy">Privacy Policy</Link>
               </p>
             </div>
