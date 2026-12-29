@@ -6,7 +6,7 @@ import styles from '../experience.module.css'
 
 export const metadata: Metadata = {
   title: 'Your hour is booked',
-  description: 'Complete your Logos assessment before your hour with the founders.',
+  description: 'Complete your Logos assessment before your hour.',
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   alternates: { canonical: null },
 }
@@ -18,7 +18,7 @@ export default function ExperienceConfirmedPage() {
         <div className="container">
           <ExperienceLogo />
           <div className={styles.confirmedBody}>
-            <h1 className="display-md">Your hour with the founders of Logos is booked</h1>
+            <h1 className="display-md">Your hour for the Logos Experience is booked</h1>
             <p className="body-lg">
               We will meet you on a video call. Your next step is the Logos assessment. Finish it before
               the call, so we can study your results and prepare.

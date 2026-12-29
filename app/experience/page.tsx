@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import CTAButton from '@/components/CTAButton'
+import BookHour from './BookHour'
 import { ExperienceFooter, ExperienceLogo } from './ExperienceParts'
 import { EXPERIENCE_PLACEHOLDERS as P } from './placeholders'
 import styles from './experience.module.css'
@@ -9,12 +10,12 @@ import styles from './experience.module.css'
 export const metadata: Metadata = {
   title: 'The Logos Experience',
   description:
-    'A $500 gift for coaches and clients: the full Logos personality assessment and a one hour video call about your results with the founders.',
+    'A $500 gift for coaches and clients: the full Logos personality assessment and a one hour video call about your results.',
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   alternates: { canonical: null },
 }
 
-// Until the founders' booking calendar exists, people reserve by email (placeholders.ts, bookingEmbedUrl).
+// Shown instead of the open hours while booking is off in HQ or a calendar cannot be read (BookHour.tsx).
 const RESERVE_BY_EMAIL =
   'mailto:support@welcometologos.com?subject=I%20accept%20your%20Logos%20Experience%20invitation&body=Hi%20Alex%20and%20Jara%2C%0A%0AI%20would%20love%20to%20take%20the%20assessment%20and%20spend%20an%20hour%20with%20you.%0A%0AMy%20name%3A%0AI%20am%20a%20coach%20or%20a%20client%3A%0ATimes%20that%20suit%20me%3A%0AWhat%20I%20would%20love%20to%20explore%3A%0A'
 
@@ -65,9 +66,7 @@ const steps = [
   {
     n: '01',
     title: 'Reserve your hour',
-    body: P.bookingEmbedUrl
-      ? 'Choose a time for a video call with both founders.'
-      : 'Email us and we will find a time that suits you for the video call.',
+    body: 'Choose an hour that suits you for the video call.',
   },
   {
     n: '02',
@@ -129,7 +128,7 @@ export default function ExperiencePage() {
             <div className={styles.heroGrid}>
               <div className={styles.heroCopy}>
                 <p className="eyebrow">A personal invitation for coaches and the people they coach</p>
-                <h1 className="display-lg">A free Logos assessment and one hour with its founders</h1>
+                <h1 className="display-lg">A free Logos assessment and a one hour call about your results</h1>
                 <p className="body-lg">
                   Logos is an in-depth personality assessment. It shows what drives you, where your
                   natural gifts lie and which patterns from your past still shape your life today.
@@ -321,27 +320,20 @@ export default function ExperiencePage() {
             </p>
 
             <div id="book" className={styles.calendarWrap}>
-              <h3 className="display-md">Reserve your hour with the founders</h3>
-              {P.bookingEmbedUrl ? (
-                <div className={styles.calendarFrame}>
-                  <iframe src={P.bookingEmbedUrl} title="Book your hour with the founders of Logos" />
+              <BookHour heading="Reserve your hour for the Logos Experience" assessmentUrl={P.assessmentUrl}>
+                <p className="body-md">
+                  Tell us what you would love to explore and a few times that suit you. We will reply
+                  with a time for the video call and a link to your free assessment.
+                </p>
+                <div className={styles.emailCta}>
+                  <CTAButton href={RESERVE_BY_EMAIL} size="lg" id="experience-email-cta">
+                    Email Us to Reserve
+                  </CTAButton>
                 </div>
-              ) : (
-                <>
-                  <p className="body-md">
-                    Tell us what you would love to explore and a few times that suit you. We will reply
-                    with a time for the video call and a link to your free assessment.
-                  </p>
-                  <div className={styles.emailCta}>
-                    <CTAButton href={RESERVE_BY_EMAIL} size="lg" id="experience-email-cta">
-                      Email Us to Reserve
-                    </CTAButton>
-                  </div>
-                  <p className="body-sm">
-                    Or write to <a href={RESERVE_BY_EMAIL}>support@welcometologos.com</a>
-                  </p>
-                </>
-              )}
+                <p className="body-sm">
+                  Or write to <a href={RESERVE_BY_EMAIL}>support@welcometologos.com</a>
+                </p>
+              </BookHour>
               <p className="body-sm">
                 We record the hour and publish it only with your permission.{' '}
                 <Link href="/logos-privacy">Privacy Policy</Link>
