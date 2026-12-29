@@ -32,7 +32,7 @@ export default function ExperienceConfirmedPage() {
                   Take the Assessment
                 </CTAButton>
               ) : (
-                <p className="body-md">We will email your free link to the assessment. If you do not see it, write to support@welcometologos.com.</p>
+                <p className="body-md">We will email your free link to the assessment. If you do not see it, write to{' '}<a href="mailto:support@welcometologos.com">support@welcometologos.com</a>.</p>
               )}
               <p className="body-sm">
                 We record the hour. We will ask for your permission before anything is released

@@ -290,7 +290,7 @@ export default function ExperiencePage() {
         </section>
 
         {/* SECTION 5: The experience and registration */}
-        <section id="book" className={`${styles.section} ${styles.book}`}>
+        <section className={`${styles.section} ${styles.book}`}>
           <div className="container">
             <h2 className={`display-md ${styles.centerHead}`}>How to get your free assessment and your hour with us</h2>
             <ol className={styles.steps}>
@@ -306,7 +306,7 @@ export default function ExperiencePage() {
               Your full results are yours to keep.
             </p>
 
-            <div className={styles.calendarWrap}>
+            <div id="book" className={styles.calendarWrap}>
               <h3 className="display-md">Reserve your hour with the founders</h3>
               {P.bookingEmbedUrl ? (
                 <div className={styles.calendarFrame}>
@@ -323,6 +323,9 @@ export default function ExperiencePage() {
                       Email Us to Reserve
                     </CTAButton>
                   </div>
+                  <p className="body-sm">
+                    Or write to <a href={RESERVE_BY_EMAIL}>support@welcometologos.com</a>
+                  </p>
                 </>
               )}
               <p className="body-sm">

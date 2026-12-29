@@ -319,7 +319,6 @@
 /* --- Section 5: steps and booking --- */
 .book {
   background: var(--blue-pale);
-  scroll-margin-top: 0;
 }
 
 .steps {
@@ -358,10 +357,12 @@
   gap: 1.25rem;
   max-width: 760px;
   margin: 4rem auto 0;
+  scroll-margin-top: 8rem;
   text-align: center;
 }
 
-.calendarWrap p a {
+.calendarWrap p a,
+.ctaBlock p a {
   color: var(--blue-electric);
   text-decoration: underline;
 }
