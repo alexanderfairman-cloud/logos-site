@@ -22,33 +22,42 @@ const discoveries = [
   {
     q: 'What are you naturally gifted at?',
     a: 'See the combination of traits behind the work that comes easily to you and is hard for others.',
-    img: '/images/radar_chart.png',
-    alt: 'A Logos trait profile drawn as a radar chart',
+    img: '/experience/gifted.webp',
+    width: 350,
+    height: 229,
+    alt: 'A Logos report open at Expression, with Creative, Ideation, Uniqueness and Articulate scored highest',
   },
   {
     q: 'What truly drives you?',
     a: 'See the motivations behind your ambitions and what leaves you feeling fulfilled.',
-    img: '/images/core_compass.png',
-    alt: 'The Logos core compass, the illustration for your core motivations',
+    img: '/experience/drives.webp',
+    width: 308,
+    height: 151,
+    alt: 'The Fulfillment card in a Logos report, describing what fulfills a sample client named Casey',
   },
   {
     q: 'How has your past shaped your present?',
     a: 'See how early experiences may still influence your decisions and your relationships.',
-    img: '/images/ego_mask.png',
-    alt: 'The Logos mask illustration for patterns formed early in life',
+    img: '/experience/past.webp',
+    width: 308,
+    height: 173,
+    alt: 'The Patterning card in a Logos report, describing what Casey learned growing up',
   },
   {
     q: 'How do others experience you?',
     a: 'See what your personality suggests about the way you communicate, lead and connect.',
-    img: '/70_points_face.png',
-    alt: 'A face drawn from more than seventy connected points, one for each trait Logos measures',
-    dark: true,
+    img: '/experience/others.webp',
+    width: 350,
+    height: 217,
+    alt: 'A Logos report open at Relational, with Nurturing and Sociable scored highest',
   },
   {
     q: 'Where do you have the most room to grow?',
     a: 'See which parts of your personality are worth developing for the next chapter of your life.',
-    img: '/images/hiker_summit_2d.png',
-    alt: 'A climber standing on a mountain summit',
+    img: '/experience/grow.webp',
+    width: 358,
+    height: 171,
+    alt: 'The Growth Edges card in a Logos report, showing the three lowest traits as bars',
   },
 ]
 
@@ -139,14 +148,16 @@ export default function ExperiencePage() {
                 </div>
               </div>
               <div className={styles.heroVisual}>
-                <Image
-                  src="/70_points_face.png"
-                  alt="A human profile drawn from more than seventy connected points, one for each trait Logos measures"
-                  width={640}
-                  height={640}
-                  priority
-                  sizes="(max-width: 900px) 80vw, 480px"
-                />
+                <div className={styles.phone}>
+                  <Image
+                    src="/experience/hero.webp"
+                    alt="A client's profile in the Logos app, with a one sentence portrait and their three core motivations"
+                    width={390}
+                    height={506}
+                    priority
+                    sizes="(max-width: 900px) 80vw, 380px"
+                  />
+                </div>
               </div>
             </div>
             <ul className={styles.credibility} aria-label="About the Logos assessment">
@@ -179,28 +190,14 @@ export default function ExperiencePage() {
               </p>
             </div>
             <div className={styles.splitVisual}>
-              <div className="shell">
-                <div className={`core ${styles.productShot}`}>
-                  <Image
-                    src="/images/radar_chart.png"
-                    alt="A Logos trait profile across empathy, resilience, creativity, introversion, analytical thinking, intuition, ambition and openness"
-                    width={640}
-                    height={640}
-                    sizes="(max-width: 900px) 90vw, 420px"
-                  />
-                </div>
-              </div>
-              <div className={`shell ${styles.productInset}`}>
-                <div className="core">
-                  <Image
-                    src="/coaches/07-shadow-patterns.jpg"
-                    alt="Integration patterns from an anonymized Logos report: The Sage in the Loop, The Cynical Sage and The Obsessive Explorer"
-                    width={305}
-                    height={426}
-                    sizes="200px"
-                  />
-                </div>
-              </div>
+              <Image
+                src="/experience/traits.webp"
+                alt="The Trait Analysis card in a Logos report, with seven groups of traits scored as colored bars"
+                width={358}
+                height={347}
+                sizes="(max-width: 900px) 90vw, 460px"
+                className={styles.screen}
+              />
             </div>
           </div>
         </section>
@@ -267,16 +264,28 @@ export default function ExperiencePage() {
         {/* SECTION 4: The discovery */}
         <section className={`${styles.section} ${styles.surface}`}>
           <div className="container">
-            <h2 className={`display-md ${styles.centerHead}`}>Questions your results will help you answer</h2>
-            <div className={styles.discoveryGrid}>
-              {discoveries.map((d, i) => (
-                <div key={d.q} className={`${styles.discoveryCard} ${styles[`dc${i + 1}`]}`}>
-                  <div className={`${styles.discoveryImg} ${d.dark ? styles.dark : ''}`}>
-                    <Image src={d.img} alt={d.alt} fill sizes="(max-width: 640px) 90vw, 400px" />
-                  </div>
+            <div className={styles.ownHead}>
+              <h2 className="display-md">Questions your results will help you answer</h2>
+              <p className="body-md">
+                The answers shown here are real screens from the Logos app. Casey is a sample client.
+              </p>
+            </div>
+            <div className={styles.discoveries}>
+              {discoveries.map((d) => (
+                <div key={d.q} className={styles.discovery}>
                   <div className={styles.discoveryText}>
                     <h3 className="headline">{d.q}</h3>
                     <p className="body-md">{d.a}</p>
+                  </div>
+                  <div className={styles.discoveryImg}>
+                    <Image
+                      src={d.img}
+                      alt={d.alt}
+                      width={d.width}
+                      height={d.height}
+                      sizes="(max-width: 900px) 90vw, 400px"
+                      className={styles.screen}
+                    />
                   </div>
                 </div>
               ))}
